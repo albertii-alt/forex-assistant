@@ -521,3 +521,24 @@ accepted result.
   trades, else INCONCLUSIVE; expectancy above 0.1R; profit factor above 1.2).
   Other passing recipes are not evaluated on the holdout in Round 3 and cannot
   be ACCEPTED. ACCEPTED means paper trading only, never real money.
+
+    - R3-SWEEP result and clarifications (2026-11-29, counts only, no outcome
+  seen). Clarifications made during the build, none changing a rule: (1) the
+  5-30 pip risk filter is exactly Candidate B's (unrounded risk in pips, 1e-9
+  tolerance); (2) a reference level is usable when its known_at is at or before
+  the sweep candle's open, equality accepted, as in Candidate A; (3) the
+  funnel's dates_with_data counts trading-day labels (a day starts at 17:00
+  ET); (4) setups of opposite sides cannot share an entry time, because the
+  trend state at the break candle is a single value, so no side tie-break
+  exists; (5) the count function accepts optional detector inputs for tests,
+  the real count uses the defaults; (6) the synthetic test frames (200
+  weekdays per seed, volatility 0.0004) only serve the independent-reference
+  comparison and say nothing about real data. Development count (2016-11-01 to
+  2024-10-31): 2,088 trading days, 2,735 sweep setups, 536 with a break within
+  8 candles, 159 passing the 4h trend, 89 with a valid entry time, 41 passing
+  the risk filter, 29 plans (11 long, 18 short). Per year: 2016: 0, 2017: 1,
+  2018: 5, 2019: 5, 2020: 4, 2021: 1, 2022: 4, 2023: 2, 2024: 7. Stop distance
+  from the entry open, before costs: median 22.1 pips (10th to 90th percentile
+  14.2 to 28.3). The count gate (at least 130 plans) is NOT MET. R3-SWEEP is
+  INCONCLUSIVE, nothing is loosened, no backtest is run for it and no
+  replacement recipe is added. R3-FVG and R3-ZONE continue unchanged.

@@ -39,6 +39,9 @@ Work in order. Do not start a phase until the owner assigns it.
     (2024-11-01 onward). Its only logged contact is two slips in the protocol
     log in docs/strategy_rules.md.
     Any further strategy work needs a new pre-registered round.
+      - Round 3 (confluence study, three recipes pre-registered): R3-SWEEP built
+    and counted: INCONCLUSIVE at the count gate (29 plans vs 130, logged, no
+    backtest). R3-FVG and R3-ZONE: next.
 - Phase 5: Backtester with spread and slippage costs, out-of-sample and
   walk-forward testing.
 - Phase 6: Risk module (IN PROGRESS)

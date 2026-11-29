@@ -34,7 +34,10 @@ Work in order. Do not start a phase until the owner assigns it.
   - Candidate D (Asian-range London breakout) finder, count gate (513 plans)
     and development backtest: DONE, REJECTED (one run, logged).
   - Candidates A and B: INCONCLUSIVE at the count gate (logged, no backtest).
-  - Round 2 complete. No candidate has passed and the holdout is untouched.
+  - Round 2 complete. No candidate has passed. No strategy backtest,
+    performance statistic or rule decision has ever used the sealed holdout
+    (2024-11-01 onward). Its only logged contact is two slips in the protocol
+    log in docs/strategy_rules.md.
     Any further strategy work needs a new pre-registered round.
 - Phase 5: Backtester with spread and slippage costs, out-of-sample and
   walk-forward testing.
@@ -51,6 +54,7 @@ Work in order. Do not start a phase until the owner assigns it.
   - Planning workflow (balances, plan check, checked save): DONE
   - Entry and close screen (Streamlit, paper/demo only): DONE
   - Alerts: later
+  - Getting started guide (docs/GETTING_STARTED.md) with a consistency test: DONE
 - Phase 8: LLM features (news and event summaries, journal review)
   - Journal review report (plain statistics, no LLM, shown on the journal
     screen with a sample-size warning): DONE

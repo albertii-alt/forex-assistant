@@ -425,3 +425,13 @@ accepted result.
   unused modules. Any future candidate must be pre-registered as a new round,
   and the number of candidates already tried on the same development data must
   be taken into account when judging a future pass.
+
+  - Wording clarification (2026-11-29): the Candidate C and Candidate D result
+  entries above, and a roadmap line, describe the sealed holdout as never used
+  or untouched. To be exact: no strategy backtest, performance statistic or
+  rule decision has ever used the holdout period (2024-11-01 onward). Contact
+  with it is limited to what the two earlier protocol-log entries record:
+  structural and data-quality checks (candle counts, bin alignment, volume
+  totals) that covered the full data file, and chart displays of that period
+  before the viewer guard was added. Those entries are not edited; this note
+  refines their wording.

@@ -435,3 +435,89 @@ accepted result.
   totals) that covered the full data file, and chart displays of that period
   before the viewer guard was added. Those entries are not edited; this note
   refines their wording.
+
+    - Round 3 pre-registration (2026-11-29, before any Round 3 code, counts or
+  results): a confluence study built from our own tested detectors. No
+  external sources, so no scorecard. [OURS] every rule and number below.
+  Purpose: test whether combining the detectors adds an edge. Exactly three
+  recipes (R3-SWEEP, R3-FVG, R3-ZONE). No recipe may be added, replaced or
+  edited in Round 3 after any count or result is seen. Choosing a pattern
+  because it appears often or looks good on a chart is not allowed. Chart
+  overlays of these recipes may be built only to check detector behaviour and
+  may not change any rule.
+  COMMON RULES. Data: EUR/USD 15m BID candles, development set only (before
+  2024-11-01). Trend: the 4h structure state of Candidate B (4h candles
+  aligned to 17:00 ET, swings left=right=3, last two swing highs and last two
+  swing lows both rising = up, both falling = down, otherwise none), used on
+  15m only through the close_time alignment, taken at the confirmation candle
+  t. Longs only in an up state, shorts only in a down state. Detector settings
+  are those already registered: swings left=right=3; FVG minimum size 2 pips;
+  supply/demand zones as Candidate B (base candle, a close at least 2 x
+  ATR(14) beyond it within 3 candles, expiry 192 candles). Entry: market order
+  at the open of the candle after t; that candle must open between 09:30 and
+  11:45 ET inclusive. Stop: 2 pips beyond the structure named in each recipe.
+  Risk filter: cost-adjusted risk of 5 to 30 pips, computed as the engine
+  fills (long open + 1.0 + 0.2 pips, short open - 0.2 pips), as in Candidate
+  B. Target: 2R, fixed. Time exit: as Candidate B (time_exit_at is the open
+  of the 15:45 ET candle; the engine exits at that candle's close, 16:00 ET).
+  At most one plan per ET trading day: among the plans that pass every
+  filter, the earliest entry time wins (tie rules per recipe). A setup
+  rejected by a filter produces no plan and is never retried.
+  R3-SWEEP (trend + liquidity sweep + structure break). Reference levels:
+  overnight high/low (17:00 to 09:30 ET) and previous trading day high/low as
+  in Candidate A, each used only once known. Long (up state): a sweep candle
+  opening between 09:30 and 11:15 ET inclusive whose low is below a known
+  reference low and whose close is at or above that level (levels are not
+  consumed). For each sweep candle only the first bullish structure break
+  (close strictly above a confirmed swing high, swings 3/3) that is after the
+  sweep candle and within 8 candles of it is considered; t = the break
+  candle. Stop: 2 pips below the sweep candle's low. Short: mirror (sweep
+  above a known reference high with a close at or below it, bearish break,
+  stop 2 pips above the sweep candle's high). Ties on entry time: the most
+  recent sweep candle.
+  R3-FVG (trend + fair value gap pullback). Long (up state): a bullish FVG
+  (candle 3's low strictly above candle 1's high, size at least 2 pips),
+  known at the close of candle 3. The pullback candle p = the first candle
+  after candle 3 whose low is at or below the gap's upper edge (candle 3's
+  low); p must come within 16 candles after candle 3, and p's close must be
+  at or above the gap's lower edge (candle 1's high), otherwise the gap
+  produces no setup. t = p. Stop: 2 pips below the gap's lower edge. Short:
+  mirror (bearish FVG with candle 3's high strictly below candle 1's low; p =
+  the first candle whose high is at or above the gap's lower edge, candle 3's
+  high; p's close at or below the gap's upper edge, candle 1's low; stop 2
+  pips above the gap's upper edge). Ties: the most recently formed gap.
+  R3-ZONE (trend + zone rejection; Candidate B without the stochastic). Long
+  (up state): a demand zone as Candidate B, usable from the open after its
+  known_at candle and before expiry. First touch s = the first usable candle
+  whose low reaches the zone's upper edge. t = the first candle in [s, s+3]
+  whose close is strictly above the zone's upper edge, valid only if the zone
+  has not been closed through at or before t; if there is no such candle the
+  zone produces no setup. Stop: 2 pips below the zone's low. Short: supply
+  zone, s = the first usable candle whose high reaches the zone's lower edge,
+  t = the first candle in [s, s+3] whose close is strictly below the zone's
+  lower edge, stop 2 pips above the zone's high. Ties: the zone with the most
+  recent known_at, then the most recent base_time (as Candidate B).
+  COUNT GATE (counts only, no outcomes): at least 130 development plans per
+  recipe. Fewer means INCONCLUSIVE for that recipe, nothing is loosened and no
+  replacement recipe is added. Each recipe is built, counted and tested
+  separately with the Candidate C and D test discipline (hand-derived
+  fixtures, independent reference, no-lookahead test, microsecond-index test,
+  mutation checks).
+  ACCEPTANCE (stricter than Rounds 1 and 2; per recipe, development set, one
+  backtest at default costs): at least 100 trades, else INCONCLUSIVE;
+  expectancy above 0R; expectancy above 0R after removing the 5 best trades;
+  profit factor above 1.2; AND mean R minus 2.5 x its standard error above 0
+  (standard error = sample standard deviation with n - 1 divided by the
+  square root of n). Report-only: a 2.0 pip spread rerun. Reason for the
+  higher bar: Candidates C and D already used the development data for
+  outcome tests (A and B produced none), and a pass among three more tries is
+  more likely to be luck. Rough estimate, assuming bell-shaped outcomes and
+  independent tests: 2.5 standard errors is about a 1-in-160 chance of a
+  fluke per test and about 2 percent for at least one of the three. With
+  about 150 trades the average R must be roughly 0.3 or better.
+  HOLDOUT (2024-11-01 onward): if one or more recipes pass development, only
+  the one with the larger value of (mean R - 2.5 x standard error) is
+  evaluated on the holdout, once, with the existing criteria (at least 30
+  trades, else INCONCLUSIVE; expectancy above 0.1R; profit factor above 1.2).
+  Other passing recipes are not evaluated on the holdout in Round 3 and cannot
+  be ACCEPTED. ACCEPTED means paper trading only, never real money.
